@@ -1485,7 +1485,6 @@ Enter        | Save & Close`})]}),T("div",{id:"sister-box",style:{border:"3px so
     }catch(e){ return null; }
   }
   function parseListText(txt){
-    // 1) ちゃんとしたJSONならそれを使う
     try{
       const j = JSON.parse(txt);
       if(Array.isArray(j)) return j;
@@ -1493,21 +1492,11 @@ Enter        | Save & Close`})]}),T("div",{id:"sister-box",style:{border:"3px so
       if(j && Array.isArray(j.consonants)) return j.consonants;
       if(j && typeof j === 'object') return Object.values(j);
     }catch(e){}
-    // 2) JSONじゃなくて直書きの場合: 改行・カンマ・空白で割って、.wav で終わるものだけ拾う
-    // 例:
-    // か子音.wav
-    // が子音.wav
-    // "か子音.wav",
-    // ['か子音.wav', 'が子音.wav']
     const out = [];
     const parts = txt.split(/[\r\n,]+/);
     for(let raw of parts){
-      let s = raw.trim()
-        .replace(/^[\[\]"'\s]+/, '')
-        .replace(/[\[\]"'\s,;]+$/, '')
-        .trim();
+      let s = raw.trim().replace(/^[\[\]"'\s]+/, '').replace(/[\[\]"'\s,;]+$/, '').trim();
       if(!s) continue;
-      // 中に .wav があれば、そこまでを抜き出す (余計な文字が付いてても拾う)
       const m = s.match(/([^\s"'\\[\\],;]+\.wav)/);
       if(m) out.push(m[1]);
     }
@@ -1534,6 +1523,7 @@ Enter        | Save & Close`})]}),T("div",{id:"sister-box",style:{border:"3px so
             if(dec){ window.__CONS[kana]=dec; n++; }
           }catch(e){}
         }
+        console.log('[Utaun] consonants loaded:', n);
         return n;
       }catch(e){ return 0; }
     })();
