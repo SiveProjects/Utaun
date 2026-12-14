@@ -28,6 +28,11 @@ body:
         - その他
     validations:
       required: true
+  - type: input
+    id: browser_other
+    attributes:
+      label: OS・ブラウザで「その他」を選んだ場合はここに記入してください
+      placeholder: 例：ChromebookのChrome、iPadのSafari
   - type: textarea
     id: symptom
     attributes:
