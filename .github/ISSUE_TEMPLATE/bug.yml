@@ -1,0 +1,26 @@
+name: 不具合の報告
+description: ウェブ版Utaunが動かない、エラーになるなどの報告
+title: "[不具合] "
+labels: ["bug"]
+body:
+  - type: input
+    id: browser
+    attributes:
+      label: 使っているブラウザと端末
+      placeholder: 例：iPhoneのSafari、WindowsのChrome
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 起きたこと
+      description: エラーの文面があればそのまま貼ってください
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: どんな操作をしたら起きたか、順番に書いてください
+    validations:
+      required: true
