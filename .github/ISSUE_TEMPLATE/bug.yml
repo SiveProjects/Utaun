@@ -3,11 +3,29 @@ description: ウェブ版Utaunが動かない、エラーになるなどの報�
 title: "[不具合] "
 labels: ["bug"]
 body:
-  - type: input
+  - type: dropdown
+    id: os
+    attributes:
+      label: 使っているOS
+      options:
+        - Windows
+        - Mac
+        - Linux
+        - iPhone / iPad (iOS)
+        - Android
+        - その他
+    validations:
+      required: true
+  - type: dropdown
     id: browser
     attributes:
-      label: 使っているブラウザと端末
-      placeholder: 例：iPhoneのSafari、WindowsのChrome
+      label: 使っているブラウザ
+      options:
+        - Chrome
+        - Safari
+        - Edge
+        - Firefox
+        - その他
     validations:
       required: true
   - type: textarea
